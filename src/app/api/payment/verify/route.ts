@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { sendOrderConfirmationEmail } from '@/lib/email';
 
 const CASHFREE_APP_ID = process.env.NEXT_PUBLIC_CASHFREE_APP_ID || '';
 const CASHFREE_SECRET_KEY = process.env.CASHFREE_SECRET_KEY || '';
@@ -36,12 +37,57 @@ export async function POST(req: Request) {
         process.env.NEXT_PUBLIC_SUPABASE_URL || '',
         process.env.SUPABASE_SERVICE_ROLE_KEY
       );
-      const { error } = await supabase
+
+      // Fetch order details first to check status and get items for email
+      const { data: orderData } = await supabase
         .from('orders')
-        .update({ payment_status: 'paid', status: 'processing' })
-        .eq('payment_intent_id', orderId);
-      if (error) console.error('[Cashfree Verify] Supabase update error:', error);
-      else console.log('[Cashfree Verify] Supabase updated successfully');
+        .select(`
+          *,
+          order_items (
+            quantity,
+            price_at_purchase,
+            products ( name )
+          )
+        `)
+        .eq('payment_intent_id', orderId)
+        .single();
+
+      if (orderData && orderData.payment_status !== 'paid') {
+        const { error } = await supabase
+          .from('orders')
+          .update({ payment_status: 'paid', status: 'processing' })
+          .eq('payment_intent_id', orderId);
+
+        if (error) {
+          console.error('[Cashfree Verify] Supabase update error:', error);
+        } else {
+          console.log('[Cashfree Verify] Supabase updated successfully to paid');
+        }
+
+        // Send confirmation email directly from the server
+        try {
+          const items = orderData.order_items?.map((item: any) => ({
+            name: item.products?.name || 'Product',
+            quantity: item.quantity,
+            price: item.price_at_purchase
+          })) || [];
+
+          const emailRes = await sendOrderConfirmationEmail({
+            email: orderData.shipping_address?.email,
+            customerName: orderData.shipping_address?.full_name,
+            orderId: orderId,
+            totalAmount: orderData.total_amount,
+            items: items,
+            paymentMode: 'online'
+          });
+
+          console.log('[Cashfree Verify] Confirmation email result:', emailRes);
+        } catch (emailErr) {
+          console.error('[Cashfree Verify] Error sending confirmation email:', emailErr);
+        }
+      } else {
+        console.log('[Cashfree Verify] Order already processed or not found:', orderId);
+      }
     }
 
     return NextResponse.json({ isPaid, payments, orderId });
