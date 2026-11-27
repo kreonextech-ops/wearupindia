@@ -68,7 +68,7 @@ export const GRAPHIC_KITS_STRUCTURE = [
   { brand: 'BMW', slug: 'bmw', models: ['G310GS', 'S1000RR-(2019-2022)'] },
   { brand: 'Hero', slug: 'hero', models: ['Xpulse 200', 'Xpulse 210'] },
   { brand: 'Triumph', slug: 'triumph', models: ['Street Triple 765 RS'] },
-  { brand: 'Kawasaki', slug: 'kawasaki', models: ['Ninja 300', 'Ninja 650', 'Z800', 'Z900', 'ZX10R-2016/2020', 'ZX6R-2019/2023', 'ZX6R-2024/2026'] },
+  { brand: 'Kawasaki', slug: 'kawasaki', models: ['Ninja 300', 'Ninja 650', 'Z800', 'Z900', 'ZX10R-2016/2020', 'ZX6R-2019/2023', 'ZX6R-2024/2026', 'KLX 230 (CKD Version / Standard Indian Version)'] },
   { brand: 'Honda', slug: 'honda', models: ['CBR-150/250', 'CBR650R-2019/2022', 'NX500'] },
   { brand: 'Suzuki', slug: 'suzuki', models: ['Hayabusa', 'Gixxer SF-155/250'] },
 ];
@@ -237,6 +237,8 @@ export const MODEL_IMAGES: Record<string, string> = {
   'zx10r-2016-2020': '/images/models/kawasaki/zx10r-20162020.jpeg',
   'zx6r-2019-2023': '/images/models/kawasaki/zx6r-20192023.jpeg',
   'zx6r-2024-2026': '/images/models/kawasaki/zx6r-20242026.jpeg',
+  'klx-230-ckd-version-standard-indian-version': '/images/models/kawasaki/klx230.jpeg',
+  'klx-230': '/images/models/kawasaki/klx230.jpeg',
   // KTM
   'duke-125-200-390-gen1': '/images/models/ktm/duke gen 1.jpeg',
   'duke-125-200-250-390-gen2': '/images/models/ktm/duke 2nd gen.jpeg',

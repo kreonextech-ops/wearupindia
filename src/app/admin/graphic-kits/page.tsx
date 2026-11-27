@@ -10,6 +10,11 @@ import { GRAPHIC_KITS_STRUCTURE } from '@/data';
 
 function parseModels(modelStr: string): string[] {
   if (!modelStr.includes('/')) return [modelStr];
+  const parenMatch = modelStr.match(/^(.*?)\s*\((.*?)\)$/);
+  if (parenMatch && parenMatch[2].includes('/')) {
+    const base = parenMatch[1].trim();
+    return parenMatch[2].split('/').map(v => `${base} (${v.trim()})`);
+  }
   const parts = modelStr.split(' ');
   const slashPartIndex = parts.findIndex(p => p.includes('/'));
   if (slashPartIndex === -1) return [modelStr];

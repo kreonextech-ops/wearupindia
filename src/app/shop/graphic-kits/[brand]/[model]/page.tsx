@@ -12,6 +12,11 @@ type Props = { params: { brand: string, model: string } };
 
 function parseModels(modelStr: string): string[] {
   if (!modelStr.includes('/')) return [modelStr];
+  const parenMatch = modelStr.match(/^(.*?)\s*\((.*?)\)$/);
+  if (parenMatch && parenMatch[2].includes('/')) {
+    const base = parenMatch[1].trim();
+    return parenMatch[2].split('/').map(v => `${base} (${v.trim()})`);
+  }
   const parts = modelStr.split(' ');
   const slashPartIndex = parts.findIndex(p => p.includes('/'));
   if (slashPartIndex === -1) return [modelStr];
@@ -35,9 +40,10 @@ export default function ModelProductsPage({ params }: Props) {
   
   const modelStr = React.useMemo(() => {
     if (!brand?.models) return params.model;
-    const found = brand.models.find(m => 
-      m.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '') === params.model
-    );
+    const found = brand.models.find(m => {
+      const slug = m.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+      return slug === params.model || (slug.startsWith('klx-230') && params.model === 'klx-230');
+    });
     return found || params.model.replace(/-/g, ' ');
   }, [brand, params.model]);
 
