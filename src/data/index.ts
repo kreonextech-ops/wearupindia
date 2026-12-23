@@ -249,6 +249,7 @@ export const MODEL_IMAGES: Record<string, string> = {
   'rc-125-200-390-gen-2': '/images/models/ktm/rc gen 2.jpeg',
   // RE
   'himalayan': '/images/models/royal enfield/himalyan.jpeg',
+  'himalayan-450': '/images/models/royal enfield/himalayan450.jpeg',
   // Suzuki
   'hayabusa': '/images/models/suzuki/Hayabusa.jpeg',
   'gixxer-sf-155-250': '/images/models/suzuki/gixxer sf-155250.jpeg',
