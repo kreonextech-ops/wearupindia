@@ -62,7 +62,7 @@ export const GRAPHIC_KITS_STRUCTURE = [
   { brand: 'Ather', slug: 'ather', models: ['Ather 450X'] },
   { brand: 'Bajaj', slug: 'bajaj', models: ['Dominar-250/400', 'Pulsar 220', 'Pulsar NS-125/160/200', 'Pulsar NS 400', 'Pulsar N160/250', 'Pulsar RS'] },
   { brand: 'KTM', slug: 'ktm', models: ['Duke-125/200/390 Gen1', 'Duke-125/200/250/390 Gen2', 'Duke-250/390 Gen 3', 'Adventure-250/390 Gen 1', 'Adventure-250/390 Gen 2', 'RC-125/200/390 Gen 1', 'RC-125/200/390 Gen 2'] },
-  { brand: 'Royal Enfield', slug: 'royal-enfield', models: ['Himalayan'] },
+  { brand: 'Royal Enfield', slug: 'royal-enfield', models: ['Himalayan', 'Himalayan 450'] },
   { brand: 'TVS', slug: 'tvs', models: ['Ntorq', 'RTR-160/200 4V', 'RR310', 'RTX-300'] },
   { brand: 'Yamaha', slug: 'yamaha', models: ['Aerox-155', 'MT-15', 'R3', 'V2', 'V3', 'V4', 'FZ-25'] },
   { brand: 'BMW', slug: 'bmw', models: ['G310GS', 'S1000RR-(2019-2022)'] },
